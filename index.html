@@ -7882,7 +7882,10 @@ state</var>, <var>type</var> and optional <var>subtype</var>:
 <p>A <dfn>null input source</dfn> is an <a>input source</a> that is
  not associated with a specific physical device. a <a>null input
  source</a> has no type-specific items, and supports the
- following actions:
+<p>A <dfn>null input source</dfn> is an <a>input source</a> that is
+ not associated with a specific physical device. A <a>null input
+ source</a> has no type-specific items, and supports the
+ following actions, which are not tied to input from a device:
 
 <table class=simple>
  <tr>
@@ -7897,7 +7900,7 @@ state</var>, <var>type</var> and optional <var>subtype</var>:
  </tr>
  <tr>
   <td><dfn data-lt="scrollIntoView action" data-lt-noDefault class="lint-ignore">scrollIntoView</dfn></td>
-  <td>Used to scroll a particular element into view.</td>
+  <td>Used to scroll the element given by a web element reference into view.</td>
  </tr>
 </table>
 
@@ -8849,9 +8852,9 @@ and <var>action</var>:</p>
  <li><p>Let <var>element</var> be the result of <a>getting the property</a>
   "<code>element</code>" from <var>action item</var>.
 
- <li><p>If <var>actions options</var>&apos; <a>is element origin</a> steps
-  given <var>element</var> return false, return <a>error</a> with
-  <a>error code</a> <a>invalid argument</a>.
+ <li><p>If <var>element</var> is <a>undefined</a>, or <var>actions options</var>&apos;
+  <a>is element origin</a> steps given <var>element</var> return false,
+  return <a>error</a> with <a>error code</a> <a>invalid argument</a>.
 
  <li><p>Set the <code>element</code> property of <var>action</var>
   to <var>element</var>.
@@ -8902,7 +8905,8 @@ and <var>action</var>:</p>
 <p class=note>The default value of <code>block</code> ("<code>end</code>")
  differs from the default of the <a>scrollIntoView</a> method
  ("<code>start</code>").
- It matches the scrolling performed implicitly by commands such as
+ Together with the default of <code>onlyIfNecessary</code> being true,
+ this matches the scrolling performed implicitly by commands such as
  <a>Element Click</a> and <a>Element Send Keys</a>.
 
 <p>To <dfn>process a pointer up or pointer down action</dfn>
