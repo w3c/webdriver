@@ -2218,10 +2218,12 @@ load strategies</a>.  This is initially set to <a>normal</a>.
 interactability</dfn> state which is a boolean. This is initially set
 to false.
 
-<p>A <a>session</a> has an associated <dfn>browsing context input
-state map</dfn>, which is a <a>weak map</a> with <a>top-level browsing
-contexts</a> as keys, and <a>input state</a> objects as values. This
-is initially set to an empty map.
+<p>A <a>session</a> has an associated <dfn>navigable input
+state map</dfn>, which is a <a>weak map</a> with [=top-level
+traversables=] as keys, and <a>input state</a> objects as values. This
+is initially set to an empty map. Since a [=top-level traversable=] is
+kept across navigations, its <a>input state</a> is not affected by
+whether a navigation is same-origin or cross-origin.
 
 <p>An <a>HTTP session</a> has an associated <dfn>request queue</dfn> which is a
 <a>queue</a> of <a data-lt=request>requests</a> that are currently awaiting
@@ -6168,10 +6170,12 @@ variables</var> and <var>parameters</var> are:
    <dt>Otherwise
    <dd>
     <ol>
+     <li><p>Let <var>navigable</var> be <var>session</var>&apos;s
+     <a>current top-level browsing context</a>&apos;s <a>active
+     document</a>&apos;s <a>node navigable</a>.
+
      <li><p>Let <var>input state</var> be the result of <a>get the
-     input state</a> given <var>session</var>
-     and <var>session</var>&apos;s <a>current top-level browsing
-     context</a>.
+     input state</a> given <var>session</var> and <var>navigable</var>.
 
      <li><p>Let <var>actions options</var> be a new <a>actions options</a>
      with the <a>is element origin</a> steps set to <a>represents a web
@@ -6782,10 +6786,12 @@ variables</var> and <var>parameters</var> are:
     </dd>
   </dl>
 
+ <li><p>Let <var>navigable</var> be <var>session</var>&apos;s
+ <a>current top-level browsing context</a>&apos;s <a>active
+ document</a>&apos;s <a>node navigable</a>.
+
  <li><p>Let <var>input state</var> be the result of <a>get the input
- state</a> with <var>session</var>
- and <var>session</var>&apos;s <a>current top-level browsing
- context</a>.
+ state</a> with <var>session</var> and <var>navigable</var>.
 
  <li><p>Let <var>input id</var> be a the result of <a>generating a
  UUID</a>.
@@ -8102,37 +8108,33 @@ An <a>input state</a> has the following items:
 </ul>
 
 <p>To <dfn>get the input state</dfn> given <var>session</var>
-and <var>browsing context</var>:
+and <var>navigable</var>:
 
 <ol class="algorithm">
- <li><p>Assert: <var>browsing context</var> is a <a>top-level browsing
- context</a>.
+ <li><p>Assert: <var>navigable</var> is a [=top-level traversable=].
 
  <li><p>Let <var>input state map</var>
- be <var>session</var>&apos;s <a>browsing context input state map</a>.
+ be <var>session</var>&apos;s <a>navigable input state map</a>.
 
  <li><p>If <var>input state map</var> does not
- [=map/exist|contain=] <var>browsing context</var>, set <var>input
- state map</var>[<var>browsing context</var>] to <a>create an input
+ [=map/exist|contain=] <var>navigable</var>, set <var>input
+ state map</var>[<var>navigable</var>] to <a>create an input
  state</a>.
 
- <li><p>Return <var>input state map</var>[<var>browsing
- context</var>].
+ <li><p>Return <var>input state map</var>[<var>navigable</var>].
 </ol>
 
 <p>To <dfn>reset the input state</dfn> given <var>session</var>
-and <var>browsing context</var>:
+and <var>navigable</var>:
 
 <ol class="algorithm">
- <li><p>Assert: <var>browsing context</var> is a <a>top-level browsing
- context</a>.
+ <li><p>Assert: <var>navigable</var> is a [=top-level traversable=].
 
  <li><p>Let <var>input state map</var>
- be <var>session</var>&apos;s <a>browsing context input state map</a>.
+ be <var>session</var>&apos;s <a>navigable input state map</a>.
 
- <li><p>If <var>input state map</var>[<var>browsing context</var>]
- [=map/exists=], then [=remove=] <var>input state map</var>[<var>browsing
- context</var>].
+ <li><p>If <var>input state map</var>[<var>navigable</var>]
+ [=map/exists=], then [=remove=] <var>input state map</var>[<var>navigable</var>].
 </ol>
 
 <p>To <dfn>create an input state</dfn>:
@@ -10285,10 +10287,12 @@ variables</var> and <var>parameters</var> are:
 
   <li><p><a>Try</a> to <a>handle any user prompts</a> with <var>session</var>.
 
+  <li><p>Let <var>navigable</var> be <var>session</var>&apos;s
+  <a>current top-level browsing context</a>&apos;s <a>active
+  document</a>&apos;s <a>node navigable</a>.
+
   <li><p>Let <var>input state</var> be the result of <a>get the input
-  state</a> with <var>session</var>
-  and <var>session</var>&apos;s <a>current top-level browsing
-  context</a>.
+  state</a> with <var>session</var> and <var>navigable</var>.
 
  <li><p>Let <var>actions options</var> be a new <a>actions options</a>
   with the <a>is element origin</a> steps set to <a>represents a web
@@ -10341,8 +10345,12 @@ variables</var> and <var>parameters</var> are:
 
   <li><p><a>Try</a> to <a>handle any user prompts</a> with <var>session</var>.
 
+ <li><p>Let <var>navigable</var> be <var>session</var>&apos;s
+  <a>current top-level browsing context</a>&apos;s <a>active
+  document</a>&apos;s <a>node navigable</a>.
+
  <li><p>Let <var>input state</var> be the result of <a>get the input state</a>
-  with <a>session</a> and <a>current top-level browsing context</a>.
+  with <a>session</a> and <var>navigable</var>.
 
  <li><p>Let <var>actions options</var> be a new <a>actions options</a>
   with the <a>is element origin</a> steps set to <a>represents a web
