@@ -2385,6 +2385,11 @@ flags</a> <var>flags</var>:
 
  <li><p>Perform any implementation-specific cleanup steps.
 
+  <p class="note">This includes discarding the <var>session</var>&apos;s
+  <a>navigable input state map</a>, since its <a>input states</a>
+  can no longer be observed once the session is closed. The actions in
+  their <a>input cancel list</a> are not run.
+
  <li><p>If an <a>error</a> has occurred in any of the steps above,
   return the <a>error</a>, otherwise return <a>success</a> with
   data <a><code>null</code></a>.
@@ -8136,6 +8141,14 @@ and <var>navigable</var>:
  <li><p>If <var>input state map</var>[<var>navigable</var>]
  [=map/exists=], then [=remove=] <var>input state map</var>[<var>navigable</var>].
 </ol>
+
+<p class="note">The <a>input state</a> of a [=top-level traversable=]
+is only reachable through its entry in the <a>navigable input state
+map</a>. Once the [=top-level traversable=]
+has been closed, that state can no longer be observed, so
+implementations are free to remove the entry without running the
+actions in its <a>input cancel list</a>, because there is no document
+left to receive the resulting events.
 
 <p>To <dfn>create an input state</dfn>:
 
