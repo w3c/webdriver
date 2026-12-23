@@ -63,7 +63,7 @@ dl.subcategories { margin-left: 2em }
 </style>
 
 <meta name="color-scheme" content="light">
-<meta name="revision" content="c7c5c7edfea32a96b97edf0d279a10defab15d7e">
+<meta name="revision" content="de2abbe3be7cd748608586cba5540b018009beba">
 <meta name="description" content="WebDriver is a remote control interface
 that enables introspection and control of user agents.
 It provides a platform- and language-neutral wire protocol
@@ -127,7 +127,7 @@ to remotely instruct the behavior of web browsers.">
     ],
     "profile": "web-platform"
   },
-  "gitRevision": "c7c5c7edfea32a96b97edf0d279a10defab15d7e",
+  "gitRevision": "de2abbe3be7cd748608586cba5540b018009beba",
   "publishISODate": "2026-12-23T00:00:00.000Z",
   "generatedSubtitle": "W3C Editor's Draft 23 December 2026"
 }</script>
@@ -10904,7 +10904,7 @@ and <var>actions options</var>:
  </li>
 
  <li><p><a href="#dfn-perform-a-scroll" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-perform-a-scroll-1">Perform a scroll</a> with arguments
-  <var>global key state</var>, <var>duration</var>,
+  <var>browsing context</var>, <var>global key state</var>, <var>duration</var>,
   <var>x</var>, <var>y</var>, <var>delta x</var>, <var>delta y</var>,
   <var>0</var>, <var>0</var>.
 
@@ -10912,6 +10912,7 @@ and <var>actions options</var>:
 </p></li></ol>
 
 <p>To <dfn id="dfn-perform-a-scroll" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">perform a scroll</dfn> given
+ <var>browsing context</var>, <var>global key state</var>,
  <var>duration</var>, <var>x</var>, <var>y</var>,
  <var>target delta x</var>, <var>target delta y</var>,
  <var>current delta x</var> and <var>current delta y</var>:
@@ -10957,10 +10958,10 @@ and <var>actions options</var>:
     <code>altKey</code>, and <code>metaKey</code> equal to the
     corresponding items in <var>global key state</var>.
 
-   </p></li><li><p>Let <code>current delta x</code> property
-    equal <var>delta x</var>  + <var>current delta x</var> and
-    <code>current delta y</code> property equal
-    <var>delta y</var>  + <var>current delta y</var>.
+   </p></li><li><p>Set <var>current delta x</var> to
+    <var>current delta x</var> + <var>delta x</var> and
+    <var>current delta y</var> to
+    <var>current delta y</var> + <var>delta y</var>.
   </p></li></ol>
 
  </li><li><p>If <var>last</var> is true, return.
@@ -10991,6 +10992,7 @@ and <var>actions options</var>:
     vsync).</p></aside>
 
    </li><li><p><a href="#dfn-perform-a-scroll" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-perform-a-scroll-2">Perform a scroll</a> with arguments
+    <var>browsing context</var>, <var>global key state</var>,
     <var>duration</var>, <var>x</var>, <var>y</var>,
     <var>target delta x</var>, <var>target delta y</var>,
     <var>current delta x</var>, <var>current delta y</var>.
