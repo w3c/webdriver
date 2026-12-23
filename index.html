@@ -10086,8 +10086,16 @@ and <var>actions options</var>:
  <li><p>Let <var>azimuthAngle</var> be equal to <var>action object</var>&apos;s
   <code>azimuthAngle</code> property.
 
+ <li><p>Let <var>start x</var> and <var>start y</var> be the
+  <code>x</code> and <code>y</code> properties of <var>source</var>,
+  respectively.
+
+ <li><p>Let <var>pointerType</var> be the <code>pointerType</code>
+  property of <var>action object</var>.
+
  <li><p><a>Perform a pointer move</a> with arguments
-  <var>source</var>, <var>global key state</var>, <var>duration</var>,
+  <var>source</var>, <var>global key state</var>, <var>browsing context</var>,
+  <var>pointerType</var>, <var>duration</var>,
   <var>start x</var>, <var>start y</var>, <var>x</var>, <var>y</var>,
   <var>width</var>, <var>height</var>, <var>pressure</var>,
   <var>tangentialPressure</var>, <var>tiltX</var>, <var>tiltY</var>,
@@ -10097,7 +10105,8 @@ and <var>actions options</var>:
 </ol>
 
 <p>To <dfn>perform a pointer move</dfn> given <var>source</var>,
-<var>global key state</var>, <var>duration</var>, <var>start x</var>,
+<var>global key state</var>, <var>browsing context</var>,
+<var>pointerType</var>, <var>duration</var>, <var>start x</var>,
 <var>start y</var>, <var>target x</var>, <var>target y</var>, <var>width</var>,
 <var>height</var>, <var>pressure</var>, <var>tangentialPressure</var>,
 <var>tiltX</var>, <var>tiltY</var>, <var>twist</var>, <var>altitudeAngle</var>,
@@ -10127,22 +10136,22 @@ and <var>azimuthAngle</var>:
    (<var>target y</var> - <var>start y</var>) + <var>start y</var>.
 
  <li><p>Let <var>current x</var> equal the <code>x</code> property
-  of <var>input state</var>.
+  of <var>source</var>.
 
  <li><p>Let <var>current y</var> equal the <code>y</code> property
-  of <var>input state</var>.
+  of <var>source</var>.
 
  <li><p>If <var>x</var> is not equal to <var>current x</var>
   or <var>y</var> is not equal to <var>current y</var>, run the
   following steps:
 
   <ol>
-   <li><p>Let <var>buttons</var> be equal to input
-    state&apos;s <code>buttons</code> property.
+   <li><p>Let <var>buttons</var> be equal to
+    <var>source</var>&apos;s <code>pressed</code> property.
 
    <li><p><a>Perform implementation-specific action dispatch steps</a>
     on <var>browsing context</var> equivalent to moving the pointer
-    with pointerId equal to <var>input source</var>&apos;s pointerId,
+    with pointerId equal to <var>source</var>&apos;s pointerId,
     having type <var>pointerType</var> from viewport x
     coordinate <var>current x</var>, viewport y
     coordinate <var>current y</var> to viewport x
@@ -10165,9 +10174,8 @@ and <var>azimuthAngle</var>:
     always produce events including at least
     a <code>pointerMove</code> event.
 
-   <li><p>Let <var>input state</var>&apos;s <code>x</code> property
-    equal <var>x</var> and <code>y</code> property
-    equal <var>y</var>.
+   <li><p>Set <var>source</var>&apos;s <code>x</code> property to
+    <var>x</var> and its <code>y</code> property to <var>y</var>.
   </ol>
 
  <li><p>If <var>last</var> is true, return.
@@ -10198,9 +10206,12 @@ and <var>azimuthAngle</var>:
     vsync).</aside>
 
    <li><p><a>Perform a pointer move</a> with arguments
-    <var>input state</var>, <var>duration</var>,
+    <var>source</var>, <var>global key state</var>, <var>browsing context</var>,
+    <var>pointerType</var>, <var>duration</var>,
     <var>start x</var>, <var>start y</var>, <var>target x</var>,
-    <var>target y</var>.
+    <var>target y</var>, <var>width</var>, <var>height</var>, <var>pressure</var>,
+    <var>tangentialPressure</var>, <var>tiltX</var>, <var>tiltY</var>,
+    <var>twist</var>, <var>altitudeAngle</var>, <var>azimuthAngle</var>.
  </ol>
 
 </ol>
