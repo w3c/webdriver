@@ -7969,6 +7969,11 @@ as a <a>null input source</a> plus the following actions:
   <td><dfn>keyUp</dfn></td>
   <td>Used to indicate that a depressed key should be released.</td>
  </tr>
+ <tr>
+  <td><dfn>insertText</dfn></td>
+  <td>Used to insert plain text directly into the currently focused editable
+   control without simulating individual key presses.</td>
+ </tr>
 </table>
 
 <p>To <dfn>create a key input source</dfn>, return a new <a>key
@@ -8637,6 +8642,7 @@ named "<code>type</code>" from <var>action item</var>.
 If <var>subtype</var> is not one of the values
 "<code>keyUp</code>",
 "<code>keyDown</code>",
+"<code>insertText</code>",
 or "<code>pause</code>",
 return an <a>error</a> with <a>error code</a> <a>invalid argument</a>.
 
@@ -8652,6 +8658,11 @@ let <var>result</var> be the result
 of <a>trying</a> to <a>process a pause action</a> with arguments
 <var>action item</var> and <var>action</var>,
 and return <var>result</var>.
+
+<li><p>
+If <var>subtype</var> is "<code>insertText</code>",
+return the result of <a>trying</a> to <a>process an insertText action</a>
+with arguments <var>action item</var> and <var>action</var>.
 
 <li><p> Let <var>key</var> be the result of <a>getting a property</a>
 named "<code>value</code>" from <var>action item</var>.
@@ -8911,6 +8922,22 @@ and <var>action</var>:</p>
  Together with the default of <code>onlyIfNecessary</code> being true,
  this matches the scrolling performed implicitly by commands such as
  <a>Element Click</a> and <a>Element Send Keys</a>.
+
+<p>To <dfn>process an insertText action</dfn> given <var>action item</var>
+and <var>action</var>:</p>
+
+<ol class="algorithm">
+ <li><p>Let <var>value</var> be the result of <a>getting a property</a>
+  named "<code>value</code>" from <var>action item</var>.
+
+ <li><p>If <var>value</var> is not a <a>String</a>, return <a>error</a>
+  with <a>error code</a> <a>invalid argument</a>.
+
+ <li><p>Set the <code>value</code> property on <var>action</var>
+  to <var>value</var>.
+
+ <li><p>Return <a>success</a> with data <var>action</var>.
+</ol>
 
 <p>To <dfn>process a pointer up or pointer down action</dfn>
  given <var>action item</var>, and <var>action</var>:</p>
@@ -9349,6 +9376,7 @@ context</var>, and <var>actions options</var>:
 <tr><td>"<code>key</code>"      <td>"<code>pause</code>"                <td><a>Dispatch a pause action</a>
 <tr><td>"<code>key</code>"      <td>"<code>keyDown</code>"              <td><a>Dispatch a keyDown action</a>
 <tr><td>"<code>key</code>"      <td>"<code>keyUp</code>"                <td><a>Dispatch a keyUp action</a>
+<tr><td>"<code>key</code>"      <td>"<code>insertText</code>"           <td><a>Dispatch an insertText action</a>
 <tr><td>"<code>pointer</code>"  <td>"<code>pause</code>"                <td><a>Dispatch a pause action</a>
 <tr><td>"<code>pointer</code>"  <td>"<code>pointerDown</code>"          <td><a>Dispatch a pointerDown action</a>
 <tr><td>"<code>pointer</code>"  <td>"<code>pointerUp</code>"            <td><a>Dispatch a pointerUp action</a>
@@ -9883,6 +9911,213 @@ and <var>actions options</var>:
   </ul>
  <li><p>Return <a>success</a> with data <a><code>null</code></a>.
 </ol>
+
+<p>To <dfn>dispatch an insertText action</dfn> given <var>action
+object</var>, <var>source</var>, <var>global key state</var>,
+<var>tick duration</var>, <var>browsing context</var>,
+and <var>actions options</var>:
+
+<ol class="algorithm">
+ <li><p>Let <var>text</var> be equal to <var>action object</var>&apos;s
+  <code>value</code> property.
+
+ <li><p>Let <var>target</var> be the currently focused element within
+  <var>browsing context</var> (including within a focused descendant
+  <a>browsing context</a> or shadow tree), or <code>null</code> if no
+  element has focus.
+
+ <li><p>Let <var>is text control</var> be <code>true</code> if
+  <var>target</var> is a <a>mutable</a> [^textarea^] element, or a
+  <a>mutable</a> [^input^] element whose [^input/type^] attribute is in
+  the <a>Text and Search state</a>, <a>URL state</a>,
+  <a>Telephone state</a>, <a>Email state</a>, <a>Password state</a>, or
+  <a>Number state</a>; otherwise <code>false</code>.
+
+ <li><p>Let <var>is content editable</var> be <code>true</code> if
+  <var>target</var> is an <a>editing host</a> or <a>content editable</a>;
+  otherwise <code>false</code>.
+
+ <li><p>If <var>target</var> is <code>null</code>, or if <var>target</var>
+  is not <a>connected</a>, or if both <var>is text control</var> and
+  <var>is content editable</var> are <code>false</code>, return
+  <a>success</a> with data <a><code>null</code></a>.
+
+ <li><p>If there is an active composition session on <var>target</var>:
+  <ol>
+   <li><p>[=fire an event|Fire=] a trusted
+    <a href="https://w3c.github.io/uievents/#compositionupdate"><code>compositionupdate</code></a>
+    event at <var>target</var> with the following properties [[UI-EVENTS]]:
+    <table class=simple>
+     <tr>
+      <th>Attribute</th>
+      <th>Value</th>
+     </tr>
+     <tr><td><code>bubbles</code><td><code>true</code></tr>
+     <tr><td><code>cancelable</code><td><code>false</code></tr>
+     <tr><td><code>composed</code><td><code>true</code></tr>
+     <tr><td><code>data</code><td><var>text</var></tr>
+    </table>
+
+   <li><p>If <var>target</var> is no longer <a>connected</a> or no longer
+    focused, return <a>success</a> with data <a><code>null</code></a>.
+
+   <li><p>[=fire an event|Fire=] a trusted
+    <a href="https://w3c.github.io/uievents/#beforeinput"><code>beforeinput</code></a>
+    event at <var>target</var> with the following properties [[UI-EVENTS]]
+    [[INPUT-EVENTS-2]], and with <code>getTargetRanges()</code> returning
+    the static range covering the active composition range if
+    <var>is content editable</var> is <code>true</code>, or an empty list
+    otherwise:
+    <table class=simple>
+     <tr>
+      <th>Attribute</th>
+      <th>Value</th>
+     </tr>
+     <tr><td><code>bubbles</code><td><code>true</code></tr>
+     <tr><td><code>cancelable</code><td><code>false</code></tr>
+     <tr><td><code>composed</code><td><code>true</code></tr>
+     <tr><td><code>inputType</code><td>"<code>insertCompositionText</code>"</tr>
+     <tr><td><code>data</code><td><var>text</var></tr>
+     <tr><td><code>dataTransfer</code><td><code>null</code></tr>
+     <tr><td><code>isComposing</code><td><code>true</code></tr>
+    </table>
+
+   <li><p>If <var>target</var> is no longer <a>connected</a> or no longer
+    focused, return <a>success</a> with data <a><code>null</code></a>.
+
+   <li><p>Replace the active composition range in <var>target</var> with
+    <var>text</var> and end the composition session:
+    <ul>
+     <li><p>If <var>is text control</var> is <code>true</code>, replace the
+      active composition range in <var>target</var>&apos;s <a>value</a>
+      with <var>text</var> (applying the <a>value sanitization algorithm</a>
+      and any maximum allowed value length constraint defined in [[HTML]]),
+      set <var>target</var>&apos;s <a>dirty value flag</a> to
+      <code>true</code>, and collapse the selection caret to immediately
+      after the inserted text.
+
+     <li><p>Otherwise (<var>is content editable</var> is <code>true</code>),
+      replace the active composition range in the DOM with <var>text</var>
+      using the user agent&apos;s plain-text editing behavior in accordance
+      with [[INPUT-EVENTS-2]] and [[EDITING]], and collapse the selection
+      caret to immediately after the inserted text.
+    </ul>
+
+   <li><p>[=fire an event|Fire=] a trusted
+    <a href="https://w3c.github.io/uievents/#input"><code>input</code></a>
+    event at <var>target</var> with the following properties [[UI-EVENTS]]
+    [[INPUT-EVENTS-2]], and with <code>getTargetRanges()</code> returning
+    an empty list:
+    <table class=simple>
+     <tr>
+      <th>Attribute</th>
+      <th>Value</th>
+     </tr>
+     <tr><td><code>bubbles</code><td><code>true</code></tr>
+     <tr><td><code>cancelable</code><td><code>false</code></tr>
+     <tr><td><code>composed</code><td><code>true</code></tr>
+     <tr><td><code>inputType</code><td>"<code>insertCompositionText</code>"</tr>
+     <tr><td><code>data</code><td><var>text</var></tr>
+     <tr><td><code>dataTransfer</code><td><code>null</code></tr>
+     <tr><td><code>isComposing</code><td><code>true</code></tr>
+    </table>
+
+   <li><p>If <var>target</var> is still <a>connected</a>,
+    [=fire an event|fire=] a trusted
+    <a href="https://w3c.github.io/uievents/#compositionend"><code>compositionend</code></a>
+    event at <var>target</var> with the following properties [[UI-EVENTS]]:
+    <table class=simple>
+     <tr>
+      <th>Attribute</th>
+      <th>Value</th>
+     </tr>
+     <tr><td><code>bubbles</code><td><code>true</code></tr>
+     <tr><td><code>cancelable</code><td><code>false</code></tr>
+     <tr><td><code>composed</code><td><code>true</code></tr>
+     <tr><td><code>data</code><td><var>text</var></tr>
+    </table>
+  </ol>
+
+ <li><p>Otherwise (there is no active composition session on
+  <var>target</var>):
+  <ol>
+   <li><p>Let <var>not canceled</var> be the result of
+    [=fire an event|firing=] a trusted
+    <a href="https://w3c.github.io/uievents/#beforeinput"><code>beforeinput</code></a>
+    event at <var>target</var> with the following properties [[UI-EVENTS]]
+    [[INPUT-EVENTS-2]], and with <code>getTargetRanges()</code> returning
+    the static ranges representing the current selection if
+    <var>is content editable</var> is <code>true</code>, or an empty list
+    otherwise:
+    <table class=simple>
+     <tr>
+      <th>Attribute</th>
+      <th>Value</th>
+     </tr>
+     <tr><td><code>bubbles</code><td><code>true</code></tr>
+     <tr><td><code>cancelable</code><td><code>true</code></tr>
+     <tr><td><code>composed</code><td><code>true</code></tr>
+     <tr><td><code>inputType</code><td>"<code>insertText</code>"</tr>
+     <tr><td><code>data</code><td><var>text</var></tr>
+     <tr><td><code>dataTransfer</code><td><code>null</code></tr>
+     <tr><td><code>isComposing</code><td><code>false</code></tr>
+    </table>
+
+   <li><p>If <var>not canceled</var> is <code>false</code>, or if
+    <var>target</var> is no longer <a>connected</a> or no longer focused,
+    return <a>success</a> with data <a><code>null</code></a>.
+
+   <li><p>Insert <var>text</var> at the current selection in
+    <var>target</var> (replacing any selected content):
+    <ul>
+     <li><p>If <var>is text control</var> is <code>true</code>, replace the
+      characters between <var>target</var>&apos;s selection start and
+      selection end in <var>target</var>&apos;s <a>value</a> with
+      <var>text</var> (applying the <a>value sanitization algorithm</a> and
+      any maximum allowed value length constraint defined in [[HTML]]), set
+      <var>target</var>&apos;s <a>dirty value flag</a> to <code>true</code>,
+      and collapse the selection caret to immediately after the inserted
+      text.
+
+     <li><p>Otherwise (<var>is content editable</var> is <code>true</code>),
+      insert <var>text</var> at the current selection in the DOM using the
+      user agent&apos;s plain-text editing behavior in accordance with
+      [[INPUT-EVENTS-2]] and [[EDITING]], and collapse the selection caret
+      to immediately after the inserted text.
+    </ul>
+
+   <li><p>[=fire an event|Fire=] a trusted
+    <a href="https://w3c.github.io/uievents/#input"><code>input</code></a>
+    event at <var>target</var> with the following properties [[UI-EVENTS]]
+    [[INPUT-EVENTS-2]], and with <code>getTargetRanges()</code> returning
+    an empty list:
+    <table class=simple>
+     <tr>
+      <th>Attribute</th>
+      <th>Value</th>
+     </tr>
+     <tr><td><code>bubbles</code><td><code>true</code></tr>
+     <tr><td><code>cancelable</code><td><code>false</code></tr>
+     <tr><td><code>composed</code><td><code>true</code></tr>
+     <tr><td><code>inputType</code><td>"<code>insertText</code>"</tr>
+     <tr><td><code>data</code><td><var>text</var></tr>
+     <tr><td><code>dataTransfer</code><td><code>null</code></tr>
+     <tr><td><code>isComposing</code><td><code>false</code></tr>
+    </table>
+  </ol>
+
+ <li><p>Return <a>success</a> with data <a><code>null</code></a>.
+</ol>
+
+<aside class=note>
+ <p>An <a>insertText</a> action models a single browser-trusted plain-text
+  insertion (matching native IME commit semantics). It does not modify
+  <var>source</var>&apos;s <code>pressed</code> or modifier state, does
+  not add an entry to the <a>input cancel list</a>, and does not dispatch
+  keyboard events (<code>keydown</code>, <code>keypress</code>,
+  <code>keyup</code>). When no composition session is active, it does not
+  dispatch composition events.
+</aside>
 
 </section> <!-- /Keyboard actions -->
 
