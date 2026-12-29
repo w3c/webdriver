@@ -63,7 +63,7 @@ dl.subcategories { margin-left: 2em }
 </style>
 
 <meta name="color-scheme" content="light">
-<meta name="revision" content="72bd4e3dc6abd0073a334efd76df1758a090e2d2">
+<meta name="revision" content="c3e06d33f04205a33efe23e3efd691e6712f56f8">
 <meta name="description" content="WebDriver is a remote control interface
 that enables introspection and control of user agents.
 It provides a platform- and language-neutral wire protocol
@@ -127,7 +127,7 @@ to remotely instruct the behavior of web browsers.">
     ],
     "profile": "web-platform"
   },
-  "gitRevision": "72bd4e3dc6abd0073a334efd76df1758a090e2d2",
+  "gitRevision": "c3e06d33f04205a33efe23e3efd691e6712f56f8",
   "publishISODate": "2026-12-29T00:00:00.000Z",
   "generatedSubtitle": "W3C Editor's Draft 29 December 2026"
 }</script>
@@ -1655,15 +1655,15 @@ specification.
   that is not handled by the <a href="#dfn-table-of-standard-capabilities" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-table-of-standard-capabilities-1">table of standard capabilities</a>.
 
  </p><p>An example <a href="#dfn-new-sessions" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-new-sessions-6">new session</a> request body
+  with a UA-specific <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-3">extension capability</a>
   might look like this:
 
  </p><pre aria-busy="false"><code class="hljs json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">"capabilities"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
     <span class="hljs-attr">"alwaysMatch"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-      <span class="hljs-comment">// browser specific configuration</span>
       <span class="hljs-attr">"&lt;prefix&gt;:browserOptions"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
         <span class="hljs-attr">"binary"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"/usr/bin/browser-binary"</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-attr">"args"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">"--start-page=https://example.com"</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">"args"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">"--start-page=https://example.com"</span><span class="hljs-punctuation">]</span>
       <span class="hljs-punctuation">}</span>
     <span class="hljs-punctuation">}</span>
   <span class="hljs-punctuation">}</span>
@@ -1686,7 +1686,7 @@ specification.
 
 </p><p>The following <dfn id="dfn-table-of-standard-capabilities" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">table of standard capabilities</dfn>
  enumerates the capabilities each implementation must support.
- An implementation may define additional <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-3">extension capabilities</a>.
+ An implementation may define additional <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-4">extension capabilities</a>.
 
 </p><aside class="example" id="example-6"><div class="marker">
     <a class="self-link" href="#example-6">Example<bdi> 6</bdi></a>
@@ -2100,7 +2100,7 @@ with a "<code>moz:</code>" prefix:
       to <var>name</var>, with argument
       <var>value</var>.
 
-     </p></dd><dt><var>name</var> is the key of an <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-4">extension capability</a>
+     </p></dd><dt><var>name</var> is the key of an <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-5">extension capability</a>
      </dt><dd><p>If <var>name</var> is known to the implementation,
       let <var>deserialized</var> be the result of <a href="#dfn-try" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-try-10">trying</a>
       to deserialize <var>value</var> in an implementation-specific way.
@@ -2223,10 +2223,10 @@ with a "<code>moz:</code>" prefix:
      &lt;input type=file&gt;.
   </dd></dl>
 
- </li><li><p>Optionally add <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-5">extension capabilities</a> as entries
+ </li><li><p>Optionally add <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-6">extension capabilities</a> as entries
   to <var>matched capabilities</var>. The values of these may be
   elided, and there is no requirement that all
-  <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-6">extension capabilities</a> be added.
+  <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-7">extension capabilities</a> be added.
 
   </p><div class="note" role="note" id="issue-container-generatedID-3"><div class="note-title marker" id="h-note-3"><span>Note</span></div><aside class="">
   <p>
@@ -2354,7 +2354,7 @@ with a "<code>moz:</code>" prefix:
 
            <li>
              <p>Otherwise, if <var>name</var> is the key of an
-               <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-7">extension capability</a>, let <var>match value</var> be the
+               <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-8">extension capability</a>, let <var>match value</var> be the
                result of <a href="#dfn-try" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-try-11">trying</a> implementation-specific steps to
                match on <var>name</var> with <var>value</var>. If the
                match is not successful, return <a href="#dfn-success" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-success-15">success</a> with
@@ -2542,7 +2542,7 @@ flags</a> <var>flags</var>:
       </p></li></ol>
   </li>
 
-  <li><p>Process any <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-8">extension capabilities</a>
+  <li><p>Process any <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-9">extension capabilities</a>
   in <var>capabilities</var> in an implementation-defined manner.</p></li>
 
   <li><p>Run any <a href="#dfn-webdriver-new-session-algorithms" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-webdriver-new-session-algorithms-1">WebDriver new session algorithm</a> defined in
@@ -2627,7 +2627,7 @@ If the creation fails, a <a href="#dfn-session-not-created" class="internalDFN" 
 </p><p>If the <a href="#dfn-remote-ends" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-remote-ends-46">remote end</a> is an <a href="#dfn-intermediary-nodes" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-intermediary-nodes-9">intermediary node</a>,
  it may use the result of the <a href="#dfn-capabilities-processing" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-capabilities-processing-1">capabilities processing</a> algorithm
  to route the <a href="#dfn-new-sessions" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-new-sessions-11">new session</a> request to the appropriate <a href="#dfn-endpoint-node" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-endpoint-node-21">endpoint node</a>.
- An <a href="#dfn-intermediary-nodes" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-intermediary-nodes-10">intermediary node</a> is free to define <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-9">extension capabilities</a>
+ An <a href="#dfn-intermediary-nodes" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-intermediary-nodes-10">intermediary node</a> is free to define <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-10">extension capabilities</a>
  to assist in this process, however, these specific capabilities
  must not be forwarded to the <a href="#dfn-endpoint-node" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-endpoint-node-22">endpoint node</a>.
 
@@ -2654,7 +2654,7 @@ If the creation fails, a <a href="#dfn-session-not-created" class="internalDFN" 
 }</code></pre>
 
  <p>However, because an <a href="#dfn-intermediary-nodes" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-intermediary-nodes-14">intermediary node</a> cannot forward
- <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-10">extension capabilities</a> specific to that implementation to an <a href="#dfn-endpoint-node" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-endpoint-node-23">endpoint node</a>,
+ <a href="#dfn-extension-capability" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-extension-capability-11">extension capabilities</a> specific to that implementation to an <a href="#dfn-endpoint-node" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-endpoint-node-23">endpoint node</a>,
  the following is also permitted by this specification:
 
  </p><pre aria-busy="false"><code class="hljs json"><span class="hljs-punctuation">{</span>
@@ -16817,15 +16817,15 @@ This specification relies on several other underlying specifications.
       <p><b>Referenced in:</b></p>
       <ul class="dfn-panel-refs">
     <li>
-      <a href="#ref-for-dfn-extension-capability-1" title="§ 6.7 Extensions">§ 6.7 Extensions</a> <a href="#ref-for-dfn-extension-capability-2" title="Reference 2">(2)</a> 
+      <a href="#ref-for-dfn-extension-capability-1" title="§ 6.7 Extensions">§ 6.7 Extensions</a> <a href="#ref-for-dfn-extension-capability-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-extension-capability-3" title="Reference 3">(3)</a> 
     </li><li>
-      <a href="#ref-for-dfn-extension-capability-3" title="§ 7. Capabilities">§ 7. Capabilities</a> 
+      <a href="#ref-for-dfn-extension-capability-4" title="§ 7. Capabilities">§ 7. Capabilities</a> 
     </li><li>
-      <a href="#ref-for-dfn-extension-capability-4" title="§ 7.2 Processing capabilities">§ 7.2 Processing capabilities</a> <a href="#ref-for-dfn-extension-capability-5" title="Reference 2">(2)</a> <a href="#ref-for-dfn-extension-capability-6" title="Reference 3">(3)</a> <a href="#ref-for-dfn-extension-capability-7" title="Reference 4">(4)</a> 
+      <a href="#ref-for-dfn-extension-capability-5" title="§ 7.2 Processing capabilities">§ 7.2 Processing capabilities</a> <a href="#ref-for-dfn-extension-capability-6" title="Reference 2">(2)</a> <a href="#ref-for-dfn-extension-capability-7" title="Reference 3">(3)</a> <a href="#ref-for-dfn-extension-capability-8" title="Reference 4">(4)</a> 
     </li><li>
-      <a href="#ref-for-dfn-extension-capability-8" title="§ 8.1 Global State">§ 8.1 Global State</a> 
+      <a href="#ref-for-dfn-extension-capability-9" title="§ 8.1 Global State">§ 8.1 Global State</a> 
     </li><li>
-      <a href="#ref-for-dfn-extension-capability-9" title="§ 8.2 New Session">§ 8.2 New Session</a> <a href="#ref-for-dfn-extension-capability-10" title="Reference 2">(2)</a> 
+      <a href="#ref-for-dfn-extension-capability-10" title="§ 8.2 New Session">§ 8.2 New Session</a> <a href="#ref-for-dfn-extension-capability-11" title="Reference 2">(2)</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-capabilities" aria-label="Details for definition: capabilities">
