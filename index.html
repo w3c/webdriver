@@ -63,7 +63,7 @@ dl.subcategories { margin-left: 2em }
 </style>
 
 <meta name="color-scheme" content="light">
-<meta name="revision" content="9bb9be8d65f87c0218544a8f4a893dc85ad16c76">
+<meta name="revision" content="4519d3e61b1ec7cfc0dca366fcb660cce9ae4b4c">
 <meta name="description" content="WebDriver is a remote control interface
 that enables introspection and control of user agents.
 It provides a platform- and language-neutral wire protocol
@@ -127,7 +127,7 @@ to remotely instruct the behavior of web browsers.">
     ],
     "profile": "web-platform"
   },
-  "gitRevision": "9bb9be8d65f87c0218544a8f4a893dc85ad16c76",
+  "gitRevision": "4519d3e61b1ec7cfc0dca366fcb660cce9ae4b4c",
   "publishISODate": "2026-12-29T00:00:00.000Z",
   "generatedSubtitle": "W3C Editor's Draft 29 December 2026"
 }</script>
@@ -10593,7 +10593,7 @@ and <var>actions options</var>:
  </p></li><li><p>Return <a href="#dfn-success" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-success-111">success</a> with data <a href="#dfn-null" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-null-69"><code>null</code></a>.
 </p></li></ol>
 
-<p>To <dfn id="dfn-dispatch-a-pointerup-action" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">dispatch a pointerUp action</dfn> given, <var>action
+<p>To <dfn id="dfn-dispatch-a-pointerup-action" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">dispatch a pointerUp action</dfn> given <var>action
 object</var>, <var>source</var>, <var>global key
 state</var>, <var>tick duration</var>, <var>browsing context</var>,
 and <var>actions options</var>:
@@ -10623,7 +10623,7 @@ and <var>actions options</var>:
  </p></li><li><p><a href="#dfn-perform-implementation-specific-action-dispatch-steps" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-perform-implementation-specific-action-dispatch-steps-5">Perform implementation-specific action dispatch steps</a>
   on <var>browsing context</var> equivalent to releasing the button
   numbered <var>button</var> on the pointer with pointerId equal
-  to <var>input source</var>'s pointerId, having
+  to <var>source</var>'s pointerId, having
   type <var>pointerType</var> at viewport x coordinate <var>x</var>,
   viewport y coordinate <var>y</var>, with buttons <var>buttons</var>
   depressed, in accordance with the requirements of [<cite><a class="bibref" data-link-type="biblio" href="#bib-ui-events" title="UI Events">UI-EVENTS</a></cite>] and
@@ -10850,10 +10850,13 @@ object</var>, <var>source</var>, <var>global key state</var>,
 and <var>actions options</var>:
 
 </p><ol class="algorithm">
- <li><p><a href="#dfn-perform-implementation-specific-action-dispatch-steps" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-perform-implementation-specific-action-dispatch-steps-7">Perform implementation-specific action dispatch steps</a>
-  on <var>browsing context</var> equivalent to cancelling the any
+ <li><p>Let <var>pointerType</var> be equal to
+  <var>action object</var>'s <code>pointerType</code> property.
+
+ </p></li><li><p><a href="#dfn-perform-implementation-specific-action-dispatch-steps" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-perform-implementation-specific-action-dispatch-steps-7">Perform implementation-specific action dispatch steps</a>
+  on <var>browsing context</var> equivalent to cancelling the
   action of the pointer with pointerId equal to <var>source</var>'s
-  pointerId item. having type <var>pointerType</var>, in accordance
+  pointerId and type <var>pointerType</var>, in accordance
   with the requirements of [<cite><a class="bibref" data-link-type="biblio" href="#bib-ui-events" title="UI Events">UI-EVENTS</a></cite>] and [<cite><a class="bibref" data-link-type="biblio" href="#bib-pointer-events" title="Pointer Events">POINTER-EVENTS</a></cite>].
 
  </p></li><li><p>Return <a href="#dfn-success" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-success-115">success</a> with data <a href="#dfn-null" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-null-73"><code>null</code></a>.
