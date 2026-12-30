@@ -3426,8 +3426,9 @@ here needs to be rewritten. -->
     <a>window handle</a> is <var>reference</var>, or null if no such
     [=/navigable=] exists.
 
-  <li><p>If <var>navigable</var> is null or a <a>top-level traversable</a>,
-    return <a>error</a> with <a>error code</a> <a>no such frame</a>.
+  <li><p>If <var>navigable</var> is null, is <a>no longer open</a>, or is
+    a <a>top-level traversable</a>, return <a>error</a> with
+    <a>error code</a> <a>no such frame</a>.
 
   <li><p>Return <a>success</a> with data <var>navigable</var>&apos;s
     [=navigable/active WindowProxy=].
@@ -3454,8 +3455,9 @@ here needs to be rewritten. -->
       <a>window handle</a> is <var>reference</var>, or null if no such
       [=/navigable=] exists.
 
-  <li><p>If <var>navigable</var> is null or not a <a>top-level traversable</a>,
-    return <a>error</a> with <a>error code</a> <a>no such window</a>.
+  <li><p>If <var>navigable</var> is null, is <a>no longer open</a>, or is
+    not a <a>top-level traversable</a>, return <a>error</a> with
+    <a>error code</a> <a>no such window</a>.
 
   <li><p>Return <a>success</a> with data <var>navigable</var>&apos;s
     [=navigable/active WindowProxy=].
@@ -3698,7 +3700,8 @@ variables</var> and <var>parameters</var> are:
   implementation defined.
 
  <li><p>Let <var>handle</var> be the
-  associated <a>window handle</a> of the newly created window.
+  associated <a>window handle</a> of the newly created <a>top-level
+  traversable</a>.
 
  <li><p>Let <var>type</var> be "<code>tab</code>" if the newly created
   window shares an OS-level window with <var>session</var>&apos;s <a>current browsing
@@ -7000,10 +7003,9 @@ steps:
   </ol>
 
  <dt>a {{WindowProxy}} object
- <dd><p>If the associated <a>browsing context</a>
-  of the <a><code>WindowProxy</code></a> object
-  in <var>value</var> has been destroyed,
-  return <a>error</a> with <a>error code</a> <a>stale element reference</a>.
+ <dd><p>If <var>value</var>.[[\Window]]&apos;s [=Window/navigable=] is
+  null or is <a>no longer open</a>, return <a>error</a> with
+  <a>error code</a> <a>stale element reference</a>.
 
   <p>Otherwise:
   <ol>
