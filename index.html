@@ -2198,14 +2198,28 @@ an <dfn>HTTP session</dfn>.
 node</a>s means that the first entry in the list of <a>active HTTP
 sessions</a> will be the only entry.
 
-<p>A <a>HTTP session</a> has an associated <dfn>current browsing
- context</dfn>, which is the <a>browsing context</a> against
+<p>A <a>HTTP session</a> has an associated <dfn>current
+ navigable</dfn>, which is the [=/navigable=] against
  which <a>commands</a> will run, an associated <dfn>current parent
- browsing context</dfn>, which is set to the parent of the <a>current
- browsing context</a> when changing browsing contexts, and an
- associated <dfn>current top-level browsing context</dfn>, which is
- set to the top-browsing context ancestor of the <a>current browsing
- context</a>, when changing browsing contexts.</p>
+ navigable</dfn>, which is set to the [=navigable/parent=] of
+ the <a>current navigable</a> when changing navigables, and an
+ associated <dfn>current top-level traversable</dfn>, which is set to
+ the [=navigable/top-level traversable=] of the <a>current
+ navigable</a> when changing navigables.</p>
+
+<p class=note>A [=/navigable=] stays the same when its <a>active
+ document</a> is replaced by a document in a different <a>browsing
+ context</a>, for example because of a cross-origin opener policy.
+ This is why the <a>session</a> keeps track of navigables rather than
+ browsing contexts.
+
+<p>The <dfn>current browsing context</dfn> of an <a>HTTP session</a>
+ is its <a>current navigable</a>&apos;s [=navigable/active browsing
+ context=].
+
+<p>The <dfn>current top-level browsing context</dfn> of an <a>HTTP
+ session</a> is its <a>current top-level traversable</a>&apos;s
+ [=navigable/active browsing context=].
 
 <p>An <a>HTTP session</a> has an associated <dfn>session
 timeouts</dfn> which is a <a>timeouts configuration</a>. This is
@@ -2220,8 +2234,8 @@ interactability</dfn> state which is a boolean. This is initially set
 to false.
 
 <p>A <a>session</a> has an associated <dfn>browsing context input
-state map</dfn>, which is a <a>weak map</a> with <a>top-level browsing
-contexts</a> as keys, and <a>input state</a> objects as values. This
+state map</dfn>, which is a <a>weak map</a> with <a>top-level
+traversables</a> as keys, and <a>input state</a> objects as values. This
 is initially set to an empty map.
 
 <p>An <a>HTTP session</a> has an associated <dfn>request queue</dfn> which is a
@@ -2515,13 +2529,13 @@ variables</var> and <var>parameters</var> are:
    <dd><var>capabilities</var>
   </dl>
 
- <li><p>Set <var>session</var>&apos; <a>current top-level browsing
-   context</a> to one of the <a>endpoint node</a>&apos;s <a>top-level
-   browsing context</a>s, preferring the <a>top-level browsing
-   context</a> that
+ <li><p><a>Set the current top-level traversable</a>
+   with <var>session</var> and one of the <a>endpoint node</a>&apos;s
+   <a>top-level traversables</a>, preferring the <a>top-level
+   traversable</a> that
    has <a href="https://html.spec.whatwg.org/#tlbc-system-focus">system
-   focus</a>, or otherwise preferring any <a>top-level browsing
-   context</a> whose
+   focus</a>, or otherwise preferring any <a>top-level
+   traversable</a> whose <a>active document</a>&apos;s
    <a href="https://w3c.github.io/page-visibility/#dfn-determine-the-visibility-state">visibility
    state</a>
    is <a href="https://w3c.github.io/page-visibility/#dfn-visible">visible</a>.
@@ -3022,9 +3036,9 @@ variables</var> and <var>parameters</var> are:
      <li><p><a>Try</a> to run the <a>post-navigation checks</a>.
     </ol>
 
-   <li><p><a>Set the current browsing context</a>
-   with <var>session</var> and <a>current top-level browsing
-   context</a>.
+   <li><p><a>Set the current navigable</a>
+   with <var>session</var> and <var>session</var>&apos;s <a>current
+   top-level traversable</a>.
 
    <!-- This redirect handling is extremely badly specified -->
 
@@ -3263,9 +3277,9 @@ variables</var> and <var>parameters</var> are:
    <li><p><a>Try</a> to run the <a>post-navigation checks</a>.
   </ol>
 
- <li><p><a>Set the current browsing context</a>
-  with <var>session</var> and <var>session</var>&apos;s<a>current
-  top-level browsing context</a>.
+ <li><p><a>Set the current navigable</a>
+  with <var>session</var> and <var>session</var>&apos;s <a>current
+  top-level traversable</a>.
 
  <li><p>Return <a>success</a> with data <a><code>null</code></a>.
 </ol>
@@ -3313,16 +3327,16 @@ variables</var> and <var>parameters</var> are:
 <h2>Contexts</h2>
 
 <p>Many WebDriver <a>commands</a> happen in the context of either
- <var>session</var>&apos;s <a>current browsing context</a> or <a>current
- top-level browsing context</a>.
- <var>session</var>&apos;s <a>current top-level browsing context</a> is
+ <var>session</var>&apos;s <a>current navigable</a> or <a>current
+ top-level traversable</a>.
+ <var>session</var>&apos;s <a>current top-level traversable</a> is
  represented in the protocol by its associated <a>window handle</a>.
- When a <a>top-level browsing context</a> is selected using
- the <a>Switch To Window</a> command, a specific <a>browsing
- context</a> can be selected using the <a>Switch to Frame</a> command.
+ When a <a>top-level traversable</a> is selected using
+ the <a>Switch To Window</a> command, a specific [=/navigable=]
+ can be selected using the <a>Switch to Frame</a> command.
 
 <p class=note>The use of the term “window” to
- refer to a <a>top-level browsing context</a>
+ refer to a <a>top-level traversable</a>
  is legacy and doesn&apos;t correspond with either
  the operating system notion of a “window”
  or the DOM <a><code>Window</code></a> object.
@@ -3330,10 +3344,15 @@ variables</var> and <var>parameters</var> are:
 <!-- this could use a link for destroyed, but there isn&apos;t one that works
 for both top-level and nested traversables. Generally all the infrastructure
 here needs to be rewritten. -->
-<p>A <a>browsing context</a> is said to be <dfn>no longer open</dfn>
- if its <a>navigable</a> has been destroyed.
+<p>A [=/navigable=] is said to be <dfn>no longer open</dfn>
+ if it has been destroyed.
 
-<p>Each <a>browsing context</a> has an associated
+<p>A <a>browsing context</a> is said to be <a>no longer open</a> if it
+ is not the [=navigable/active browsing context=] of
+ any [=/navigable=], or if that [=/navigable=] is <a>no longer
+ open</a>.
+
+<p>Each [=/navigable=] has an associated
  <dfn data-lt="window handles">window handle</dfn> which uniquely
  identifies it. This must be a <a>String</a> and must not be
  "<code>current</code>".
@@ -3365,9 +3384,11 @@ here needs to be rewritten. -->
  given by:
 
 <ol>
+ <li><p>Let <var>navigable</var> be <var>window</var>.[[\Window]]&apos;s
+  [=Window/navigable=].
+
  <li><p>Let <var>identifier</var> be the <a>web window identifier</a>
-  if the associated <a>browsing context</a> of <var>window</var>
-  is a <a>top-level browsing context</a>.
+  if <var>navigable</var> is a <a>top-level traversable</a>.
 
   <p>Otherwise let it be the <a>web frame identifier</a>.
 
@@ -3375,7 +3396,7 @@ here needs to be rewritten. -->
 
   <dl>
    <dt><var>identifier</var>
-   <dd><p>Associated <a>window handle</a> of the <var>window</var>&apos;s <a>browsing context</a>.
+   <dd><p>Associated <a>window handle</a> of <var>navigable</var>.
   </dl>
 </ol>
 
@@ -3395,14 +3416,14 @@ here needs to be rewritten. -->
   <li><p>If <var>reference</var> is not a <a>String</a>,
     return an <a>error</a> with <a>error code</a> <a>invalid argument</a>.
 
-  <li><p>Let <var>browsing context</var> be the <a>browsing context</a> whose
+  <li><p>Let <var>navigable</var> be the [=/navigable=] whose
     <a>window handle</a> is <var>reference</var>, or null if no such
-    <a>browsing context</a> exists.
+    [=/navigable=] exists.
 
-  <li><p>If <var>browsing context</var> is null or a <a>top-level browsing context</a>,
+  <li><p>If <var>navigable</var> is null or a <a>top-level traversable</a>,
     return <a>error</a> with <a>error code</a> <a>no such frame</a>.
 
-  <li><p>Return <a>success</a> with data <var>browsing context</var>&apos;s associated window.
+  <li><p>Return <a>success</a> with data <var>navigable</var>&apos;s [=navigable/active window=].
 </ol>
 
 <p>To <dfn>deserialize a web window</dfn> by a
@@ -3422,42 +3443,42 @@ here needs to be rewritten. -->
     return an <a>error</a> with <a>error code</a> <a>invalid argument</a>.
 
   <li>
-    <p>Let <var>browsing context</var> be the <a>browsing context</a> whose
+    <p>Let <var>navigable</var> be the [=/navigable=] whose
       <a>window handle</a> is <var>reference</var>, or null if no such
-      <a>browsing context</a> exists.
+      [=/navigable=] exists.
 
-  <li><p>If <var>browsing context</var> is null or not a <a>top-level browsing context</a>,
+  <li><p>If <var>navigable</var> is null or not a <a>top-level traversable</a>,
     return <a>error</a> with <a>error code</a> <a>no such window</a>.
 
-  <li><p>Return <a>success</a> with data <var>browsing context</var>&apos;s associated window.
+  <li><p>Return <a>success</a> with data <var>navigable</var>&apos;s [=navigable/active window=].
 </ol>
 
-<p>When required to <dfn>set the current browsing context</dfn> given
-   <var>session</var> and <var>context</var>, an implementation must
+<p>When required to <dfn>set the current navigable</dfn> given
+   <var>session</var> and <var>navigable</var>, an implementation must
    follow the following steps:
 
 <ol>
-  <li><p>Set <var>session</var>&apos;s <a>current browsing
-   context</a> to <var>context</var>.
+  <li><p>Set <var>session</var>&apos;s <a>current
+   navigable</a> to <var>navigable</var>.
 
-  <li><p>Set the <var>session</var>&apos;s <a>current parent browsing
-    context</a> to the <a>parent browsing context</a>
-    of <var>context</var>, if that context exists, or <a>null</a>
+  <li><p>Set the <var>session</var>&apos;s <a>current parent
+    navigable</a> to the [=navigable/parent=]
+    of <var>navigable</var>, if that is not null, or <a>null</a>
     otherwise.
 </ol>
 
-<p>When required to <dfn>set the current top-level browsing
-   context</dfn> given <var>session</var> and <var>context</var>, an
+<p>When required to <dfn>set the current top-level
+   traversable</dfn> given <var>session</var> and <var>traversable</var>, an
    implementation must:
 
 <ol>
-  <li><p>Assert: <var>context</var> is a <a>top-level browsing context</a>.
+  <li><p>Assert: <var>traversable</var> is a <a>top-level traversable</a>.
 
-  <li><p>Set <var>session</var>&apos;s <a>current top-level browsing
-      context</a> to <var>context</var>.
+  <li><p>Set <var>session</var>&apos;s <a>current top-level
+      traversable</a> to <var>traversable</var>.
 
-  <li><p><a>Set the current browsing context</a> with <var>session</var>
-   and <var>context</var>.
+  <li><p><a>Set the current navigable</a> with <var>session</var>
+   and <var>traversable</var>.
 </ol>
 
 <p class=note>
@@ -3484,12 +3505,12 @@ commands are unaffected by whether the operating system window has focus or not.
 variables</var> and <var>parameters</var> are:
 
 <ol>
- <li><p>If <var>session</var>&apos;s <a>current top-level browsing
-  context</a> is <a>no longer open</a>, return <a>error</a>
+ <li><p>If <var>session</var>&apos;s <a>current top-level
+  traversable</a> is <a>no longer open</a>, return <a>error</a>
   with <a>error code</a> <a>no such window</a>.
 
  <li><p>Return <a>success</a> with data being the <a>window handle</a>
-  associated with <var>session</var>&apos;s <a>current top-level browsing context</a>.
+  associated with <var>session</var>&apos;s <a>current top-level traversable</a>.
 </ol>
 </section> <!-- /Get Window Handle -->
 
@@ -3567,10 +3588,10 @@ variables</var> and <var>parameters</var> are:
   return <a>error</a> with <a>error code</a> <a>unexpected alert open</a>.
 
  <li><p>If <var>handle</var> is equal to the associated <a>window
-  handle</a> for some <a>top-level browsing context</a>,
-  let <var>context</var> be the that browsing context, and
-  <a>set the current top-level browsing context</a>
-  with <var>session</var> and <var>context</var>.
+  handle</a> for some <a>top-level traversable</a>,
+  let <var>traversable</var> be that <a>top-level traversable</a>, and
+  <a>set the current top-level traversable</a>
+  with <var>session</var> and <var>traversable</var>.
 
   <p>Otherwise, return <a>error</a> with <a>error code</a> <a>no such window</a>.
 
@@ -3604,7 +3625,7 @@ variables</var> and <var>parameters</var> are:
 <ol>
  <li><p>Let <var>handles</var> be a <a>List</a>.
 
- <li><p>For each <a>top-level browsing context</a> in the <a>remote end</a>,
+ <li><p>For each <a>top-level traversable</a> in the <a>remote end</a>,
   push the associated <a>window handle</a> onto <var>handles</var>.
 
  <li>Return <a>success</a> with data <var>handles</var>.
@@ -3706,10 +3727,10 @@ variables</var> and <var>parameters</var> are:
 </table>
 
 <p class=note>The <a>Switch To Frame</a> command is used to select
- <var>session</var>&apos;s <a>current top-level browsing context</a> or
- a <a>child browsing context</a> of <var>session</var>&apos;s <a>current
- browsing context</a> to use as <var>session</var>&apos;s <a>current
- browsing context</a> for subsequent <a>commands</a>.
+ <var>session</var>&apos;s <a>current top-level traversable</a> or
+ a [=/navigable=] whose [=navigable/parent=] is <var>session</var>&apos;s
+ <a>current navigable</a> to use as <var>session</var>&apos;s <a>current
+ navigable</a> for subsequent <a>commands</a>.
 
 The <a>remote end steps</a>, given <var>session</var>, <var>URL
 variables</var> and <var>parameters</var> are:
@@ -3737,9 +3758,9 @@ variables</var> and <var>parameters</var> are:
           <li><p><a>Try</a> to <a>handle any user prompts</a>
           with <var>session</var>.
 
-     <li><p><a>Set the current browsing context</a> with
+     <li><p><a>Set the current navigable</a> with
          <var>session</var> and <var>session</var>&apos;s <a>current
-         top-level browsing context</a>.
+         top-level traversable</a>.
     </ol>
 
    <dt><var>id</var> is a <code>Number</code> object
@@ -3768,8 +3789,9 @@ variables</var> and <var>parameters</var> are:
       <var>window</var>.<a data-lt="window.[[\getOwnProperty]]"><code>[[\GetOwnProperty]]</code></a>
       (<var>id</var>).
 
-     <li><p><a>Set the current browsing context</a> with
-      <var>session</var> and <var>child window</var>&apos;s <a>browsing context</a>.
+     <li><p><a>Set the current navigable</a> with
+      <var>session</var> and <var>child window</var>.[[\Window]]&apos;s
+      [=Window/navigable=].
     </ol>
 
    <dt><var>id</var> <a>represents a web element</a>
@@ -3790,10 +3812,9 @@ variables</var> and <var>parameters</var> are:
       or [^iframe^] element,
       return <a>error</a> with <a>error code</a> <a>no such frame</a>.
 
-     <li><p><a>Set the current browsing context</a>
+     <li><p><a>Set the current navigable</a>
      with <var>session</var> and <var>element</var>&apos;s [=navigable
-     container/content navigable=]&apos;s [=navigable/active browsing
-     context=].
+     container/content navigable=].
     </ol>
  </dl>
 
@@ -3831,12 +3852,12 @@ variables</var> and <var>parameters</var> are:
 variables</var> and <var>parameters</var> are:
 
 <ol>
- <li><p>If <var>session</var>&apos;s <a>current browsing context</a> is already the
-  <a>top-level browsing context</a>:
+ <li><p>If <var>session</var>&apos;s <a>current navigable</a> is a
+  <a>top-level traversable</a>:
 
  <ol>
 
- <li><p>If <var>session</var>&apos;s <a>current browsing context</a>
+ <li><p>If <var>session</var>&apos;s <a>current navigable</a>
    is <a>no longer open</a>, return <a>error</a> with <a>error
    code</a> <a>no such window</a>.
 
@@ -3844,16 +3865,16 @@ variables</var> and <var>parameters</var> are:
 
  </ol>
 
- <li><p>If <var>session</var>&apos;s <a>current parent browsing context</a>
+ <li><p>If <var>session</var>&apos;s <a>current parent navigable</a>
    is <a>no longer open</a>, return <a>error</a> with <a>error
    code</a> <a>no such window</a>.
 
   <li><p><a>Try</a> to <a>handle any user prompts</a>
   with <var>session</var>.
 
-  <li><p>If <a>session</a>&apos;s <a>current parent browsing context</a> is
-  not <a>null</a>, <a>set the current browsing context</a>
-  with <var>session</var> and <a>current parent browsing context</a>.
+  <li><p>If <var>session</var>&apos;s <a>current parent navigable</a> is
+  not <a>null</a>, <a>set the current navigable</a>
+  with <var>session</var> and <var>session</var>&apos;s <a>current parent navigable</a>.
 
   <li><p>Update any implementation-specific state that would result
   from the user selecting <var>session</var>&apos;s <a>current browsing context</a> for
@@ -6176,8 +6197,7 @@ variables</var> and <var>parameters</var> are:
     <ol>
      <li><p>Let <var>input state</var> be the result of <a>get the
      input state</a> given <var>session</var>
-     and <var>session</var>&apos;s <a>current top-level browsing
-     context</a>.
+     and <var>session</var>&apos;s <a>current top-level traversable</a>.
 
      <li><p>Let <var>actions options</var> be a new <a>actions options</a>
      with the <a>is element origin</a> steps set to <a>represents a web
@@ -6789,8 +6809,7 @@ variables</var> and <var>parameters</var> are:
 
  <li><p>Let <var>input state</var> be the result of <a>get the input
  state</a> with <var>session</var>
- and <var>session</var>&apos;s <a>current top-level browsing
- context</a>.
+ and <var>session</var>&apos;s <a>current top-level traversable</a>.
 
  <li><p>Let <var>input id</var> be the result of <a>generating a
  UUID</a>.
@@ -8111,37 +8130,35 @@ An <a>input state</a> has the following items:
 </ul>
 
 <p>To <dfn>get the input state</dfn> given <var>session</var>
-and <var>browsing context</var>:
+and <var>traversable</var>:
 
 <ol class="algorithm">
- <li><p>Assert: <var>browsing context</var> is a <a>top-level browsing
- context</a>.
+ <li><p>Assert: <var>traversable</var> is a <a>top-level
+ traversable</a>.
 
  <li><p>Let <var>input state map</var>
  be <var>session</var>&apos;s <a>browsing context input state map</a>.
 
  <li><p>If <var>input state map</var> does not
- [=map/exist|contain=] <var>browsing context</var>, set <var>input
- state map</var>[<var>browsing context</var>] to <a>create an input
+ [=map/exist|contain=] <var>traversable</var>, set <var>input
+ state map</var>[<var>traversable</var>] to <a>create an input
  state</a>.
 
- <li><p>Return <var>input state map</var>[<var>browsing
- context</var>].
+ <li><p>Return <var>input state map</var>[<var>traversable</var>].
 </ol>
 
 <p>To <dfn>reset the input state</dfn> given <var>session</var>
-and <var>browsing context</var>:
+and <var>traversable</var>:
 
 <ol class="algorithm">
- <li><p>Assert: <var>browsing context</var> is a <a>top-level browsing
- context</a>.
+ <li><p>Assert: <var>traversable</var> is a <a>top-level
+ traversable</a>.
 
  <li><p>Let <var>input state map</var>
  be <var>session</var>&apos;s <a>browsing context input state map</a>.
 
- <li><p>If <var>input state map</var>[<var>browsing context</var>]
- [=map/exists=], then [=remove=] <var>input state map</var>[<var>browsing
- context</var>].
+ <li><p>If <var>input state map</var>[<var>traversable</var>]
+ [=map/exists=], then [=remove=] <var>input state map</var>[<var>traversable</var>].
 </ol>
 
 <p>To <dfn>create an input state</dfn>:
@@ -10419,8 +10436,7 @@ variables</var> and <var>parameters</var> are:
 
   <li><p>Let <var>input state</var> be the result of <a>get the input
   state</a> with <var>session</var>
-  and <var>session</var>&apos;s <a>current top-level browsing
-  context</a>.
+  and <var>session</var>&apos;s <a>current top-level traversable</a>.
 
  <li><p>Let <var>actions options</var> be a new <a>actions options</a>
   with the <a>is element origin</a> steps set to <a>represents a web
@@ -10474,7 +10490,7 @@ variables</var> and <var>parameters</var> are:
   <li><p><a>Try</a> to <a>handle any user prompts</a> with <var>session</var>.
 
  <li><p>Let <var>input state</var> be the result of <a>get the input state</a>
-  with <a>session</a> and <a>current top-level browsing context</a>.
+  with <var>session</var> and <var>session</var>&apos;s <a>current top-level traversable</a>.
 
  <li><p>Let <var>actions options</var> be a new <a>actions options</a>
   with the <a>is element origin</a> steps set to <a>represents a web
@@ -10492,7 +10508,7 @@ variables</var> and <var>parameters</var> are:
 
 
  <li><p><a>Reset the input state</a> with <var>session</var>
-  and <var>session</var>&apos;s <a>current top-level browsing context</a>.
+  and <var>session</var>&apos;s <a>current top-level traversable</a>.
 
  <li><p>Return <a>success</a> with data <a><code>null</code></a>.
 </ol>
@@ -11893,7 +11909,6 @@ to automatically sort each list alphabetically.
    <!-- Canvas context mode --> <li><dfn><a href=https://html.spec.whatwg.org/#concept-canvas-context-mode>Canvas context mode</a></dfn>
    <!-- Checkbox --> <li><dfn><a href="https://html.spec.whatwg.org/#checkbox-state-%28type=checkbox%29">Checkbox</a></dfn> state
    <!-- Checkedness --> <li><dfn><a href=https://html.spec.whatwg.org/#concept-fe-checked>Checkedness</a></dfn>
-   <!-- Child browsing context --> <li><dfn><a href=https://html.spec.whatwg.org/#child-browsing-context>Child browsing context</a></dfn>
    <!-- Close a browsing context --> <li><dfn data-lt="close|closes"><a href=https://html.spec.whatwg.org/#close-a-browsing-context>Close a browsing context</a></dfn>
    <!-- Cookie-averse Document object --> <li><dfn><a href=https://html.spec.whatwg.org/#cookie-averse-document-object>Cookie-averse <code>Document</code> object</a></dfn>
    <!-- Dirty checkedness flag --> <li><dfn><a href=https://html.spec.whatwg.org/#concept-input-checked-dirty-flag>Dirty checkedness flag</a></dfn>
@@ -11914,7 +11929,6 @@ to automatically sort each list alphabetically.
    <!-- Navigate --> <li><dfn data-lt="navigating|navigation"><a href=https://html.spec.whatwg.org/#navigate>Navigate</a></dfn>
    <!-- Origin-clean --> <li><dfn><a href=https://html.spec.whatwg.org/#concept-canvas-origin-clean>Origin-clean</a></dfn>
    <!-- Overridden reload --> <li><dfn><a href="https://html.spec.whatwg.org/multipage/dom.html#an-overridden-reload">An overridden reload</a></dfn>
-   <!-- Parent browsing context --> <li><dfn><a href=https://html.spec.whatwg.org/#parent-browsing-context>Parent browsing context</a></dfn>
    <!-- Pause --> <li><dfn data-lt=unpaused><a href=https://html.spec.whatwg.org/#pause>HTML Pause</a></dfn>
    <!-- Prompt to unload a document --> <li><dfn data-lt="prompting to unload"><a href=https://html.spec.whatwg.org/#prompt-to-unload-a-document>Prompt to unload a document</a></dfn>
    <!-- Radio button --> <li><dfn><a href="https://html.spec.whatwg.org/#radio-button-state-%28type=radio%29">Radio Button</a></dfn> state
