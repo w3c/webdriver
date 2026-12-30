@@ -2207,19 +2207,20 @@ sessions</a> will be the only entry.
  the [=navigable/top-level traversable=] of the <a>current
  navigable</a> when changing navigables.</p>
 
-<p class=note>A [=/navigable=] stays the same when its <a>active
- document</a> is replaced by a document in a different <a>browsing
- context</a>, for example because of a cross-origin opener policy.
+<p class=note>A [=/navigable=] stays the same when its
+ [=navigable/active document=] is replaced by a document in a
+ different <a>browsing context</a>, for example because of a cross-origin opener policy.
  This is why the <a>session</a> keeps track of navigables rather than
  browsing contexts.
 
 <p>The <dfn>current browsing context</dfn> of an <a>HTTP session</a>
  is its <a>current navigable</a>&apos;s [=navigable/active browsing
- context=].
+ context=], if there is one, or null otherwise.
 
 <p>The <dfn>current top-level browsing context</dfn> of an <a>HTTP
  session</a> is its <a>current top-level traversable</a>&apos;s
- [=navigable/active browsing context=].
+ [=navigable/active browsing context=], if there is one, or null
+ otherwise.
 
 <p>An <a>HTTP session</a> has an associated <dfn>session
 timeouts</dfn> which is a <a>timeouts configuration</a>. This is
@@ -2535,7 +2536,7 @@ variables</var> and <var>parameters</var> are:
    traversable</a> that
    has <a href="https://html.spec.whatwg.org/#tlbc-system-focus">system
    focus</a>, or otherwise preferring any <a>top-level
-   traversable</a> whose <a>active document</a>&apos;s
+   traversable</a> whose [=navigable/active document=]&apos;s
    <a href="https://w3c.github.io/page-visibility/#dfn-determine-the-visibility-state">visibility
    state</a>
    is <a href="https://w3c.github.io/page-visibility/#dfn-visible">visible</a>.
@@ -3348,9 +3349,14 @@ here needs to be rewritten. -->
  if it has been destroyed.
 
 <p>A <a>browsing context</a> is said to be <a>no longer open</a> if it
- is not the [=navigable/active browsing context=] of
+ is null, if it is not the [=navigable/active browsing context=] of
  any [=/navigable=], or if that [=/navigable=] is <a>no longer
  open</a>.
+
+<p class=note>When a [=/navigable=] is destroyed, the <a>browsing
+ context</a> of its [=navigable/active document=] is set to null, so
+ the <a>current browsing context</a> of a <a>session</a> whose
+ <a>current navigable</a> was destroyed can be null.
 
 <p>Each [=/navigable=] has an associated
  <dfn data-lt="window handles">window handle</dfn> which uniquely
@@ -3423,7 +3429,8 @@ here needs to be rewritten. -->
   <li><p>If <var>navigable</var> is null or a <a>top-level traversable</a>,
     return <a>error</a> with <a>error code</a> <a>no such frame</a>.
 
-  <li><p>Return <a>success</a> with data <var>navigable</var>&apos;s [=navigable/active window=].
+  <li><p>Return <a>success</a> with data <var>navigable</var>&apos;s
+    [=navigable/active WindowProxy=].
 </ol>
 
 <p>To <dfn>deserialize a web window</dfn> by a
@@ -3450,7 +3457,8 @@ here needs to be rewritten. -->
   <li><p>If <var>navigable</var> is null or not a <a>top-level traversable</a>,
     return <a>error</a> with <a>error code</a> <a>no such window</a>.
 
-  <li><p>Return <a>success</a> with data <var>navigable</var>&apos;s [=navigable/active window=].
+  <li><p>Return <a>success</a> with data <var>navigable</var>&apos;s
+    [=navigable/active WindowProxy=].
 </ol>
 
 <p>When required to <dfn>set the current navigable</dfn> given
@@ -11900,6 +11908,8 @@ to automatically sort each list alphabetically.
    <!-- A serialization of the bitmap as a file --> <li><dfn data-lt="a serialization of the bitmap as a file"><a href=https://html.spec.whatwg.org/#a-serialisation-of-the-bitmap-as-a-file>A serialization of the bitmap as a file</a></dfn>
    <!-- API length --> <li><dfn><a href="https://html.spec.whatwg.org/#concept-fe-api-value">API value</a></dfn>
    <!-- Active document --> <li><dfn><a href=https://html.spec.whatwg.org/#active-document>active document</a></dfn>
+   <!-- Active document (navigable) --> <li><dfn data-dfn-for="navigable"><a href=https://html.spec.whatwg.org/#nav-document>Active document</a></dfn> of a navigable
+   <!-- Active WindowProxy (navigable) --> <li><dfn data-dfn-for="navigable" data-lt="active WindowProxy"><a href=https://html.spec.whatwg.org/#nav-wp>Active <code>WindowProxy</code></a></dfn> of a navigable
    <!-- Active element --> <li><dfn>Active element</dfn> being the <a href=https://html.spec.whatwg.org/#dom-document-activeelement><code>activeElement</code></a> attribute on <a href=https://html.spec.whatwg.org/#document><code>Document</code></a>
    <!-- Associated window --> <li><dfn><a href=https://html.spec.whatwg.org/#concept-document-window>Associated window</a></dfn>
    <!-- Boolean attribute --> <li><dfn><a href=https://html.spec.whatwg.org/#boolean-attribute>Boolean attribute</a></dfn>
